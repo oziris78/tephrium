@@ -23,6 +23,7 @@ import com.twistral.tephrium.collections.TCollections;
 import com.twistral.tephrium.prng.*;
 import java.util.*;
 import java.util.function.IntUnaryOperator;
+import static com.twistral.tephrium.strings.CorpusData.*;
 
 
 public final class TStringUtils {
@@ -340,6 +341,65 @@ public final class TStringUtils {
         }
 
         return sb.toString();
+    }
+
+
+    /*////////////////////////////////////////////////////////////////////////*/
+    /*///////////////////////////  CORPUS METHODS  ///////////////////////////*/
+    /*////////////////////////////////////////////////////////////////////////*/
+
+
+    /**
+     * Returns a random word from the English corpus that starts with the given letter.
+     *
+     * @param initialChar first letter of the word
+     * @param random prng instance to use for index generation
+     * @return a random word starting with the given letter
+     */
+    public static String randomWord(char initialChar, TRandomGenerator random) {
+        final int li = indexOfAsciiLower(initialChar);
+        final int alphabetIndex = (li != -1) ? li : indexOfAsciiUpper(initialChar);
+        if (alphabetIndex == -1) return "";
+        final int randIndex = random.nextInt(0, ls[alphabetIndex]);
+        return ws[alphabetIndex][randIndex];
+    }
+
+
+    /**
+     * Returns a random word from the English corpus that starts with the given letter.
+     *
+     * @param initialChar first letter of the word
+     * @return a random word starting with the given letter
+     */
+    public static String randomWord(char initialChar) {
+        return randomWord(initialChar, DEF_RNG);
+    }
+
+
+    /**
+     * Returns a random word from the English corpus.
+     *
+     * @param random prng instance to use for index generation
+     * @return a random word
+     */
+    public static String randomWord(TRandomGenerator random) {
+        int randIndex = random.nextInt(0, TOTAL_WORD_COUNT);
+        for (int alphaIndex = 0; alphaIndex < ls.length; alphaIndex++) {
+            if (randIndex < ls[alphaIndex])
+                return ws[alphaIndex][randIndex];
+            randIndex -= ls[alphaIndex];
+        }
+        throw new UnreachableException();
+    }
+
+
+    /**
+     * Returns a random word from the English corpus.
+     *
+     * @return a random word
+     */
+    public static String randomWord() {
+        return randomWord(DEF_RNG);
     }
 
 

@@ -19,7 +19,7 @@ package com.twistral.tephrium.tests.fwg;
 
 
 import com.twistral.tephrium.fwg.ChunkifiedFWG;
-import com.twistral.tephrium.fwg.Corpus;
+import com.twistral.tephrium.strings.Corpus;
 import com.twistral.tephrium.fwg.FrommatFWG;
 import com.twistral.tephrium.fwg.GibberishFWG;
 import com.twistral.tephrium.prng.JavaSplittableRandom;
