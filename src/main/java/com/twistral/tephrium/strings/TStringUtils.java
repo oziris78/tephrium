@@ -118,6 +118,71 @@ public final class TStringUtils {
     /*//////////////////////////////////////////////////////////////////////*/
 
 
+    /**
+     * Generates a random meaningless string using the two given charsets according to the px value.
+     *
+     * @param length length of the generated string
+     * @param csX the first charset to pick letters from
+     * @param csY the second charset to pick letters from
+     * @param px probability of a letter being picked from the first charset
+     * @param rng prng instance used
+     * @return a random meaningless string which is generated randomly from the given two charsets
+     */
+    public static String gibberish(int length, String csX, String csY, float px, TRandomGenerator rng) {
+        final StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            final String alphabet = (rng.nextFloat() < px) ? csX : csY;
+            sb.append(getRandCharFrom(alphabet, rng));
+        }
+
+        return sb.toString();
+    }
+
+
+    public static String gibberish(int length, String csX, String csY, float px) {
+        return gibberish(length, csX, csY, px, DEF_RNG);
+    }
+
+
+    /**
+     * Generates a random meaningless string with the given uppercase probability.
+     *
+     * @param length length of the generated string
+     * @param pUpper uppercase probability for each letter in range [0, 1]
+     * @param rng prng instance used
+     * @return a random meaningless string like "KJsafhdhHpmbvaxfhKLSD"
+     */
+    public static String gibberish(int length, float pUpper, TRandomGenerator rng) {
+        return gibberish(length, CS_ASCII_UPPER, CS_ASCII_LOWER, pUpper, rng);
+    }
+
+
+    public static String gibberish(int length, float pUpper) {
+        return gibberish(length, CS_ASCII_UPPER, CS_ASCII_LOWER, pUpper, DEF_RNG);
+    }
+
+
+    /**
+     * Generates a random lowercase-only meaningless string.
+     *
+     * @param length length of the generated string
+     * @param rng prng instance used
+     * @return a random meaningless string like "adlkjfglkajdfg"
+     */
+    public static String gibberish(int length, TRandomGenerator rng) {
+        final StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++)
+            sb.append(getRandCharFrom(CS_ASCII_LOWER, rng));
+
+        return sb.toString();
+    }
+
+
+    public static String gibberish(int length) {
+        return gibberish(length, DEF_RNG);
+    }
+
+
     public static String shuffleString(String str, TRandomGenerator random) {
         if (str == null) return "";
         if (str.length() <= 1) return str;
