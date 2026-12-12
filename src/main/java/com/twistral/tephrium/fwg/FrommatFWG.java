@@ -21,6 +21,8 @@ package com.twistral.tephrium.fwg;
 import com.twistral.tephrium.prng.*;
 import com.twistral.tffn.*;
 import java.util.*;
+import java.util.function.Consumer;
+
 import static com.twistral.tephrium.strings.TStringUtils.*;
 
 
@@ -67,6 +69,32 @@ public class FrommatFWG {
     /*/////////////////////////////////////////////////////////////////*/
     /*///////////////////////////  METHODS  ///////////////////////////*/
     /*/////////////////////////////////////////////////////////////////*/
+
+
+    /**
+     * Defines a custom dynamic action to the FWG's parser.
+     *
+     * @param actionText the text inside the brackets that will fire this action
+     * @param dynamicAction a function that will manipulate the inner StringBuilder of this FWG's parser
+     * @return this for method chaining
+     */
+    public FrommatFWG defineCustomAction(String actionText, Consumer<StringBuilder> dynamicAction) {
+        this.parser.defineDynamicAction(actionText, dynamicAction);
+        return this;
+    }
+
+
+    /**
+     * Defines a custom static action to the FWG's parser.
+     *
+     * @param actionText the text inside the brackets that will fire this action
+     * @param staticAction the string that will replace the action
+     * @return this for method chaining
+     */
+    public FrommatFWG defineCustomAction(String actionText, String staticAction) {
+        this.parser.defineStaticAction(actionText, staticAction);
+        return this;
+    }
 
 
     /**
