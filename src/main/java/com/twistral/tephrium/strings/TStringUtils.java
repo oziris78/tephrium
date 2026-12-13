@@ -22,11 +22,15 @@ import com.twistral.tephrium.*;
 import com.twistral.tephrium.collections.TCollections;
 import com.twistral.tephrium.prng.*;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.function.IntUnaryOperator;
 import static com.twistral.tephrium.strings.CorpusData.*;
 
 
 public final class TStringUtils {
+
+    // Constants
+    public static final char CNULL = '\u0000';
 
     // Character sets
     public static final String CS_ASCII_LOWER = "abcdefghijklmnopqrstuvwxyz";
@@ -465,6 +469,20 @@ public final class TStringUtils {
      */
     public static String randomWord() {
         return randomWord(DEF_RNG);
+    }
+
+
+    /**
+     * Iterates over every word in the English corpus and passes each word to the given function.
+     *
+     * @param consumer any function to execute for each word in the corpus
+     */
+    public static void forEachCorpusWord(Consumer<String> consumer) {
+        for (String[] corpusPart : ws) {
+            for (String word : corpusPart) {
+                consumer.accept(word);
+            }
+        }
     }
 
 
