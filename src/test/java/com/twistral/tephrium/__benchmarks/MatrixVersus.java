@@ -18,6 +18,7 @@
 package com.twistral.tephrium.__benchmarks;
 
 import com.twistral.tephrium.TMath;
+import com.twistral.tephrium.TestUtils;
 import com.twistral.tephrium.matrices.TMat2d;
 import com.twistral.tephrium.matrices.TMat3d;
 import com.twistral.tephrium.matrices.TMat4d;
@@ -48,10 +49,7 @@ public class MatrixVersus {
     @Test
     @DisplayName("mat2Benchmark")
     void mat2Benchmark() {
-        setBenchmarkIterationCount(10_000_000);
-        setBeforeEachIter(MatrixVersus::beforeFunction);
-        setAfterEachIter(MatrixVersus::afterFunction);
-        benchmark(
+        TestUtils.benchmark(
                 "TMat2",
                 () -> {
                     TMat2d tMat = new TMat2d(m00, m01, m10, m11);
@@ -67,7 +65,8 @@ public class MatrixVersus {
                     det2 = jMat.determinant();
                     if(!TMath.equals(det2, 0d))
                         jMat.invert();
-                }
+                },
+                MatrixVersus::beforeFunction, MatrixVersus::afterFunction, 10_000_000
         );
     }
 
@@ -75,14 +74,10 @@ public class MatrixVersus {
     @Test
     @DisplayName("mat3Benchmark")
     void mat3Benchmark() {
-        setBenchmarkIterationCount(10_000_000);
-        setBeforeEachIter(MatrixVersus::beforeFunction);
-        setAfterEachIter(MatrixVersus::afterFunction);
-
-        benchmark("TMat3",
+        TestUtils.benchmark("TMat3",
                 () -> {
                     TMat3d tMat = new TMat3d(m00, m01, m02, m10, m11, m12, m20, m21, m22);
-                    tMat.scale(5d).add(tMat).sub(new TMat3d(1, 4, 7, 2, 5, 8, 3, 6, 9)).multiply(tMat);
+                    tMat.scale(5d).add(tMat).sub(new TMat3d(1, 4, 7, 2, 5, 8, 3, 6, 9)).mul(tMat);
                     det1 = tMat.determinant();
                     if(!TMath.equals(det1, 0d))
                         tMat.invert();
@@ -94,7 +89,8 @@ public class MatrixVersus {
                     det2 = jMat.determinant();
                     if(!TMath.equals(det2, 0d))
                         jMat.invert();
-                }
+                },
+                MatrixVersus::beforeFunction, MatrixVersus::afterFunction, 10_000_000
         );
     }
 
@@ -102,11 +98,7 @@ public class MatrixVersus {
     @Test
     @DisplayName("mat4Benchmark")
     void mat4Benchmark() {
-        setBenchmarkIterationCount(10_000_000);
-        setBeforeEachIter(MatrixVersus::beforeFunction);
-        setAfterEachIter(MatrixVersus::afterFunction);
-
-        benchmark(
+        TestUtils.benchmark(
                 "TMat4",
                 () -> {
                     TMat4d tMat = new TMat4d(
@@ -155,7 +147,8 @@ public class MatrixVersus {
                     det2 = jMat.determinant() / 1E10d;
                     if(!TMath.equals(det2, 0d))
                         jMat.invert();
-                }
+                },
+                MatrixVersus::beforeFunction, MatrixVersus::afterFunction, 10_000_000
         );
     }
 

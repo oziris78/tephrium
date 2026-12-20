@@ -18,11 +18,11 @@
 package com.twistral.tephrium.__benchmarks;
 
 
-import com.twistral.tephrium.fwg.GibberishFWG;
 import com.twistral.tephrium.prng.JavaSplittableRandom;
 import com.twistral.tephrium.prng.RNGUtils;
 import com.twistral.tephrium.prng.SplitMix64Random;
 import com.twistral.tephrium.strings.FuzzyStringMatcher;
+import com.twistral.tephrium.strings.TStringUtils;
 import org.apache.commons.text.similarity.LevenshteinDistance;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -36,10 +36,10 @@ public class SmallBenchmarks {
     @Test
     @DisplayName("randomRNGSeeds")
     void randomRNGSeeds() {
-        setBenchmarkIterationCount(1_000_000);
         benchmark(
             "randSeedFromTime", () -> RNGUtils.randSeedFromTime(),
-            "randSeedFromMath", () -> RNGUtils.randSeedFromMath()
+            "randSeedFromMath", () -> RNGUtils.randSeedFromMath(),
+            1_000_000
         );
     }
 
@@ -50,12 +50,16 @@ public class SmallBenchmarks {
         SplitMix64Random r1 = new SplitMix64Random();
         JavaSplittableRandom r2 = new JavaSplittableRandom();
 
-        setBenchmarkIterationCount(1_000_000);
-        benchmark("SplitM64Rand nextInt", r1::nextInt, "JavaSplitRand nextInt", r2::nextInt);
-        benchmark("SplitM64Rand nextLong", r1::nextLong, "JavaSplitRand nextLong", r2::nextLong);
-        benchmark("SplitM64Rand nextFloat", r1::nextFloat, "JavaSplitRand nextFloat", r2::nextFloat);
-        benchmark("SplitM64Rand nextDouble", r1::nextDouble, "JavaSplitRand nextDouble", r2::nextDouble);
-        benchmark("SplitM64Rand nextBoolean", r1::nextBoolean, "JavaSplitRand nextBoolean", r2::nextBoolean);
+        benchmark("SplitMix64Rand nextInt",     r1::nextInt,
+                  "JavaSplitRand nextInt",      r2::nextInt,      1_000_000);
+        benchmark("SplitMix64Rand nextLong",    r1::nextLong,
+                  "JavaSplitRand nextLong",     r2::nextLong,     1_000_000);
+        benchmark("SplitMix64Rand nextFloat",   r1::nextFloat,
+                  "JavaSplitRand nextFloat",    r2::nextFloat,    1_000_000);
+        benchmark("SplitMix64Rand nextDouble",  r1::nextDouble,
+                  "JavaSplitRand nextDouble",   r2::nextDouble,   1_000_000);
+        benchmark("SplitMix64Rand nextBoolean", r1::nextBoolean,
+                  "JavaSplitRand nextBoolean",  r2::nextBoolean,  1_000_000);
     }
 
 
@@ -65,17 +69,16 @@ public class SmallBenchmarks {
         LevenshteinDistance ld = new LevenshteinDistance();
         FuzzyStringMatcher fsm = new FuzzyStringMatcher(200);
 
-        GibberishFWG gibberishFWG = new GibberishFWG();
         String[] randWords = new String[2];
-        setBeforeEachIter(() -> {
-            randWords[0] = gibberishFWG.generateFakeWord(20);
-            randWords[1] = gibberishFWG.generateFakeWord(20);
-        });
+        Runnable before = () -> {
+            randWords[0] = TStringUtils.gibberish(20);
+            randWords[1] = TStringUtils.gibberish(20);
+        };
 
-        setBenchmarkIterationCount(1_000_000);
         benchmark(
             "FuzzyStringMatcher", () -> fsm.levenshteinDistance(randWords[0], randWords[1]),
-            "Apache LevenshteinDistance", () -> ld.apply(randWords[0], randWords[1])
+            "Apache LevenshteinDistance", () -> ld.apply(randWords[0], randWords[1]),
+            before, () -> {}, 1_000_000
         );
     }
 

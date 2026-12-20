@@ -18,7 +18,10 @@
 package com.twistral.tephrium.colors;
 
 
+import com.twistral.tephrium.TephriumException;
 import com.twistral.tephrium.strings.TStringUtils;
+
+import java.util.Objects;
 
 
 /**
@@ -40,8 +43,10 @@ public class PaletteExporter {
      * @return the contents of a .gpl file as a string
      */
     public static String generateGPLFileContent(int... rgbColors) {
-        final int colorCount = rgbColors.length / 3;
+        if (rgbColors == null) return "";
+        if (rgbColors.length < 6) return ""; // have atleast 2 colors
 
+        final int colorCount = rgbColors.length / 3;
         StringBuilder sb = new StringBuilder(colorCount * 40);
         sb.append("GIMP Palette\n");
         sb.append("#Palette Name: ?\n");
@@ -73,8 +78,10 @@ public class PaletteExporter {
      * @return the contents of a PDN palette .txt file as a string
      */
     public static String generatePDNFileContent(int... rgbaColors) {
-        final int colorCount = rgbaColors.length / 4;
+        if (rgbaColors == null) return "";
+        if (rgbaColors.length < 8) return ""; // have atleast 2 colors
 
+        final int colorCount = rgbaColors.length / 4;
         StringBuilder sb = new StringBuilder(colorCount * 40);
         sb.append("; paint.net Palette File\n");
 
