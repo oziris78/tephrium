@@ -15,20 +15,16 @@
 
 
 
-package com.twistral.tephrium.tests.fwg;
+package com.twistral.tephrium.__tests;
 
 
 import com.twistral.tephrium.fwg.ChunkifiedFWG;
-import com.twistral.tephrium.strings.Corpus;
 import com.twistral.tephrium.fwg.FrommatFWG;
-import com.twistral.tephrium.fwg.GibberishFWG;
 import com.twistral.tephrium.prng.JavaSplittableRandom;
 import com.twistral.tephrium.prng.SplitMix64Random;
 import com.twistral.tephrium.strings.TStringUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -44,10 +40,10 @@ public class FWGTests {
         final char[] chrarr = TStringUtils.CS_ASCII_LOWER.toCharArray();
         for (char c : chrarr)
             for (int i = 0; i < 100_000; i++)
-                assertEquals(Corpus.randomWord(rand, c).charAt(0), c);
+                assertEquals(TStringUtils.randomWord(c, rand).charAt(0), c);
 
         for (int i = 0; i < 100_000; i++)
-            assertDoesNotThrow(() -> Corpus.randomWord(rand));
+            assertDoesNotThrow(() -> TStringUtils.randomWord(rand));
 
     }
 
@@ -86,19 +82,14 @@ public class FWGTests {
 
         String bookContent = "aXbc aexa akgx akex !!aaax!! alkdfghklandf addefkoe 168484651651123651126531###@!!'";
 
-        ChunkifiedFWG[] fwgs = new ChunkifiedFWG[] {
-                new ChunkifiedFWG(ChunkifiedFWG.freqFromWords(Arrays.stream(words))),
-                new ChunkifiedFWG(ChunkifiedFWG.freqFromBookContent(bookContent),
-                        new JavaSplittableRandom(), 30)
-        };
+        ChunkifiedFWG fwg1 = new ChunkifiedFWG().fillFrequenciesFromWords(words);
+        ChunkifiedFWG fwg2 = new ChunkifiedFWG(new JavaSplittableRandom())
+                .fillFrequenciesFromString(bookContent);
 
-        assertEquals(fwgs[1].getRewindLimit(), 30);
-
-        for (ChunkifiedFWG fwg : fwgs) {
-            for (int i = 0; i < 100_000; i++) {
-                // The letter 'u' doesnt exist in either one of them
-                assertEquals(fwg.generateFakeWord(20, 'u'), null);
-            }
+        for (int i = 0; i < 100_000; i++) {
+            // The letter 'u' doesnt exist in either one of them
+            assertEquals(fwg1.generateFakeWord(20, 'u'), null);
+            assertEquals(fwg2.generateFakeWord(20, 'u'), null);
         }
     }
 
@@ -106,9 +97,9 @@ public class FWGTests {
     @Test
     @DisplayName("frommatFWGTest")
     void frommatFWGTest() {
-        FrommatFWG fwg = new FrommatFWG();
+        FrommatFWG fwg = new FrommatFWG("!!![!][aa][al][au][vl][vu]");
         for (int i = 0; i < 100_000; i++) {
-            String fw = fwg.generateFakeWord("!!![!][aa][al][au][vl][vu]");
+            String fw = fwg.generateFakeWord();
             assertEquals(fw.charAt(0), '!');
             assertEquals(fw.charAt(1), '[');
             assertEquals(fw.charAt(2), ']');
@@ -122,20 +113,18 @@ public class FWGTests {
     @DisplayName("gibberishFWGTest")
     void gibberishFWGTest() {
         SplitMix64Random rand = new SplitMix64Random();
-        GibberishFWG fwg = new GibberishFWG(new SplitMix64Random());
-        GibberishFWG fwg2 = new GibberishFWG();
 
         for (int i = 0; i < 100_000; i++) {
             // Length test
             final int len = rand.nextInt(1, 1000);
-            assertEquals(fwg2.generateFakeWord(len).length(), len);
+            assertEquals(TStringUtils.gibberish(len).length(), len);
 
             // All lowercase
-            String s1 = fwg.generateFakeWord(50, 0f);
+            String s1 = TStringUtils.gibberish(50, 0f);
             assertEquals(s1, s1.toLowerCase());
 
             // All uppercase
-            String s2 = fwg.generateFakeWord(50, 1f);
+            String s2 = TStringUtils.gibberish(50, 1f);
             assertEquals(s2, s2.toUpperCase());
         }
 

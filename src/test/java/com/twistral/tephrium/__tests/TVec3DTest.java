@@ -15,7 +15,7 @@
 
 
 
-package com.twistral.tephrium.tests.core.vectors;
+package com.twistral.tephrium.__tests;
 
 
 import com.twistral.tephrium.TMath;
@@ -63,8 +63,7 @@ public class TVec3DTest {
         assertTrue(TMath.equals(TVec3d.dot(2, 0, 5, 0, 6, -0.5), -2.5d));
         assertTrue(TMath.equals(TVec3d.dot(new TVec3d(2, 0, 5), new TVec3d(1, 6, -0.5)), -0.5d));
 
-        TVec3d output = new TVec3d();
-        TVec3d.cross(output, 50d, 12d, -560d, 84d, 4d, 6101d);
+        TVec3d output = TVec3d.cross(50d, 12d, -560d, 84d, 4d, 6101d);
         assertTrue(TMath.equals(output.getX(), 75452d));
         assertTrue(TMath.equals(output.getY(), -352090d));
         assertTrue(TMath.equals(output.getZ(), -808d));
@@ -82,19 +81,6 @@ public class TVec3DTest {
 
         vec = new TVec3d(1.1, 0.0, 0.0);
         vec2 = new TVec3d(0.0, 1.1, 0.0);
-        assertTrue(TMath.equals(TVec3d.angleBetween(vec, vec2), TMath.PI_OVER_TWO));
-
-        assertTrue(TVec3d.areOrthonormal(
-                new TVec3d(1516156, 0, 0).unit(),
-                new TVec3d(0, 987891, 0).unit(),
-                new TVec3d(0, 0, -12556151).unit()
-        ));
-        assertTrue(TVec3d.areOrthonormal(
-                new TVec3d(1, 0, 0),
-                new TVec3d(0, 1, 0),
-                new TVec3d(0, 0, 1)
-        ));
-
     }
 
 
@@ -117,7 +103,7 @@ public class TVec3DTest {
         assertEquals(v1.set(10d, 20d, 30d).sub(v2), v2.add(-10d, -20d, -30d));
         assertEquals(v1.set(0d, 0d, 0d).sub(10d, 0d, 0d), v2.set(-5d, 0d, 0d).add(new TVec3d(-5d, 0d, 0d)));
 
-        assertEquals(v1.set(1d, 2d, 3d).scale(10d), new TVec3d(10d, 20d, 30d));
+        assertEquals(v1.set(1d, 2d, 3d).scale(10d, 10d, 10d), new TVec3d(10d, 20d, 30d));
         assertEquals(v1.set(1d, 2d, 3d).scale(10d, 0d, 2d), new TVec3d(10d, 0d, 6d));
 
         assertEquals(v1.set(0d, 3d, 4d).unit(), new TVec3d(0d, 3d/5d, 4d/5d));

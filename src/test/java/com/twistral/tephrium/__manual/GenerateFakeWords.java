@@ -14,7 +14,7 @@
 // limitations under the License.
 
 
-package com.twistral.tephrium.manual;
+package com.twistral.tephrium.__manual;
 
 import com.twistral.tephrium.fwg.ChunkifiedFWG;
 

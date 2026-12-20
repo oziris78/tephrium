@@ -13,9 +13,10 @@
 // limitations under the License.
 
 
-package com.twistral.tephrium.tests.stats;
+package com.twistral.tephrium.__tests;
 
 import com.twistral.tephrium.TMath;
+import com.twistral.tephrium.TestUtils;
 import com.twistral.tephrium.stats.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
@@ -49,7 +50,7 @@ public class FreqDistTableTest {
         */
 
         // PREPERATION OF DATA
-        Person[] population = Person.createPopulation();
+        Person[] population = TestUtils.getPersonDummyData();
         double[] heights = new double[population.length];
         for (int i = 0; i < population.length; i++) {
             heights[i] = population[i].height;

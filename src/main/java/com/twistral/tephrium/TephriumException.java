@@ -1,4 +1,5 @@
 
+
 // Copyright 2020-2026 Oğuzhan Topaloğlu
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,3 +37,4 @@ public class TephriumException extends RuntimeException {
     }
 
 }
+

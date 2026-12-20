@@ -15,7 +15,7 @@
 
 
 
-package com.twistral.tephrium.benchmarks;
+package com.twistral.tephrium.__benchmarks;
 
 
 import com.twistral.tephrium.fwg.GibberishFWG;
@@ -29,8 +29,6 @@ import org.junit.jupiter.api.Test;
 
 
 import static com.twistral.tephrium.TestUtils.benchmark;
-import static com.twistral.tephrium.TestUtils.*;
-
 
 
 public class SmallBenchmarks {

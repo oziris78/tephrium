@@ -15,7 +15,7 @@
 
 
 
-package com.twistral.tephrium.benchmarks;
+package com.twistral.tephrium.__benchmarks;
 
 import com.twistral.tephrium.TMath;
 import com.twistral.tephrium.matrices.TMat2d;
@@ -24,10 +24,6 @@ import com.twistral.tephrium.matrices.TMat4d;
 import com.twistral.tephrium.prng.SplitMix64Random;
 import org.joml.*;
 import org.junit.jupiter.api.*;
-
-
-import static com.twistral.tephrium.TestUtils.*;
-
 
 
 public class MatrixVersus {

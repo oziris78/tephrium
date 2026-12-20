@@ -13,9 +13,10 @@
 // limitations under the License.
 
 
-package com.twistral.tephrium.tests.stats;
+package com.twistral.tephrium.__tests;
 
 import com.twistral.tephrium.TMath;
+import com.twistral.tephrium.TestUtils;
 import com.twistral.tephrium.stats.DataDescription;
 import com.twistral.tephrium.TestUtils.*;
 
@@ -31,7 +32,7 @@ public class DataDescriptionTest {
     @Test
     @DisplayName("multipleDataDescTests")
     void multipleDataDescTests() {
-        Person[] population = Person.createPopulation();
+        Person[] population = TestUtils.getPersonDummyData();
         double[] sortedWithHeight = new double[population.length];
         double[] sortedWithAge = new double[population.length];
         for (int i = 0; i < population.length; i++) {

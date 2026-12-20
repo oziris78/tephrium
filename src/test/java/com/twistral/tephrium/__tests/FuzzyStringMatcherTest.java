@@ -15,7 +15,7 @@
 
 
 
-package com.twistral.tephrium.tests.strings;
+package com.twistral.tephrium.__tests;
 
 
 import com.twistral.tephrium.collections.TCollections;

@@ -15,7 +15,7 @@
 
 
 
-package com.twistral.tephrium.tests.core.vectors;
+package com.twistral.tephrium.__tests;
 
 
 import com.twistral.tephrium.TMath;
@@ -69,7 +69,7 @@ public class TVec2DTest {
         assertTrue(TMath.equals(3, vec1.getX()));
         assertTrue(TMath.equals(4, vec1.getY()));
 
-        vec1.scale(2.0);
+        vec1.scale(2d, 2d);
         assertTrue(TMath.equals(6, vec1.getX()));
         assertTrue(TMath.equals(8, vec1.getY()));
 
@@ -100,7 +100,7 @@ public class TVec2DTest {
         assertTrue(TMath.equals(-1.5456, vec.getY()));
 
         vec.set(1.5456, 2.345);
-        vec.rotate180DegClockwise();
+        vec.rotate180Deg();
         assertTrue(TMath.equals(-1.5456, vec.getX()));
         assertTrue(TMath.equals(-2.345, vec.getY()));
 
@@ -124,7 +124,6 @@ public class TVec2DTest {
         assertTrue(TMath.equals(11.0, TVec2d.dot(vec1, vec2)));
         assertTrue(TMath.equals(25.0, vec1.lengthSquared()));
         assertTrue(TMath.equals(5.0, vec1.length()));
-        assertTrue(TMath.equals(0.17985349979247847, TVec2d.angleBetween(vec1, vec2)));
 
     }
 
@@ -139,10 +138,6 @@ public class TVec2DTest {
         assertFalse(vec2.isZeroVector());
         assertFalse(vec1.isUnitVector());
         assertFalse(vec2.isUnitVector());
-        assertTrue(TVec2d.areOrthogonal(vec1, vec2, vec3));
-        assertTrue(TVec2d.areOrthogonal(vec1, vec1, vec1));
-        assertFalse(TVec2d.areOrthonormal(vec1, vec2, vec3));
-        assertFalse(TVec2d.areOrthonormal(vec1, vec1, vec1));
     }
 
     @Test
@@ -169,14 +164,14 @@ public class TVec2DTest {
         assertTrue(TMath.equals(p4.length(), 1d / TMath.SQRT2));
 
 
-        assertEquals(p1.copy().rotate90DegClockwise().rotate90DegClockwise(), p1.copy().rotate180DegClockwise());
+        assertEquals(p1.copy().rotate90DegClockwise().rotate90DegClockwise(), p1.copy().rotate180Deg());
 
         assertEquals(p1.copy().rotate90DegClockwise().rotate90DegClockwise().rotate90DegClockwise(),
                 p1.copy().rotate90DegCounterClockwise());
 
 
         assertEquals(p2.copy().symmetricalVectorTo(p1), new TVec2d(0, 30));
-        assertEquals(p4.copy().scale(2d), new TVec2d(1, -1));
+        assertEquals(p4.copy().scale(2d, 2d), new TVec2d(1, -1));
     }
 
 
@@ -199,7 +194,7 @@ public class TVec2DTest {
         assertEquals(v1.sub(v2), new TVec2d());
         assertEquals(v1.add(1d, 1d), v2);
         assertEquals(v1.sub(1d, 1d), new TVec2d());
-        assertEquals(v1.set(10d, 1d).scale(2d), new TVec2d(20d, 2d));
+        assertEquals(v1.set(10d, 1d).scale(2d, 2d), new TVec2d(20d, 2d));
         assertEquals(v1.set(10d, 1d).scale(2d, 20d), new TVec2d(20d, 20d));
         assertEquals(v1.set(50d, 0d).unit(), new TVec2d(1d, 0d));
         assertEquals(v1.set(1d, 1d).unit(), new TVec2d(1d / TMath.SQRT2, 1d / TMath.SQRT2));
@@ -213,7 +208,7 @@ public class TVec2DTest {
 
         v1.set(1d, 1d);
         assertEquals(v1.copy().rotate90DegClockwise(), new TVec2d(1d, -1d));
-        assertEquals(v1.copy().rotate180DegClockwise(), new TVec2d(-1d, -1d));
+        assertEquals(v1.copy().rotate180Deg(), new TVec2d(-1d, -1d));
         assertEquals(v1.copy().rotate90DegCounterClockwise(), new TVec2d(-1d, 1d));
         assertEquals(v1.copy().symmetricalVectorTo(new TVec2d()), new TVec2d(-1d, -1d));
 
@@ -226,10 +221,6 @@ public class TVec2DTest {
         assertTrue(v1.isUnitVector());
         v1.set(1d, 1d);
         assertFalse(v1.isUnitVector());
-
-
-        assertTrue(TMath.equals(TVec2d.angleBetween(new TVec2d(1d, 1d), new TVec2d(0d, 1d)),
-                TMath.PI_OVER_TWO / 2d));
     }
 
 

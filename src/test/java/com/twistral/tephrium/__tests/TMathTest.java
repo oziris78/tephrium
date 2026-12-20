@@ -15,7 +15,7 @@
 
 
 
-package com.twistral.tephrium.tests.core.functions;
+package com.twistral.tephrium.__tests;
 
 
 import com.twistral.tephrium.TMath;
@@ -169,7 +169,7 @@ public class TMathTest {
     void floorFastTest() {
         for (int i = 0; i < 100; i++) {
             double x = (Math.random() - 0.5d) * 500_000;
-            assertEquals(Math.floor(x), TMath.floorFast(x));
+            assertEquals(Math.floor(x), TMath.floorToInt(x));
         }
     }
 

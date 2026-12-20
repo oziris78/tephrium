@@ -15,9 +15,10 @@
 
 
 
-package com.twistral.tephrium.tests.collections;
+package com.twistral.tephrium.__tests;
 
 
+import com.twistral.tephrium.TMath;
 import com.twistral.tephrium.collections.TCollections;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -28,6 +29,40 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 public class TCollectionsTest {
+
+    @Test
+    @DisplayName("filledArrayTest")
+    void filledArrayTest() {
+        final int ARR_SIZE = 5000;
+        Random random = new Random();
+
+        for (int unused = 0; unused < 1000; unused++) {
+            final int i = random.nextInt();
+            final float f = random.nextFloat();
+            final long l = random.nextLong();
+            final double d = random.nextDouble();
+
+            int[] arri = TCollections.newArray(ARR_SIZE, i);
+            float[] arrf = TCollections.newArray(ARR_SIZE, f);
+            long[] arrl = TCollections.newArray(ARR_SIZE, l);
+            double[] arrd = TCollections.newArray(ARR_SIZE, d);
+
+            for (int j = 0; j < ARR_SIZE; j++) assertTrue(TMath.equals(arrd[j], d));
+            for (int j = 0; j < ARR_SIZE; j++) assertTrue(TMath.equals(arrf[j], f));
+            for (int j = 0; j < ARR_SIZE; j++) assertTrue(arri[j] == i);
+            for (int j = 0; j < ARR_SIZE; j++) assertTrue(arrl[j] == l);
+        }
+
+        int[] arri = TCollections.newArray(ARR_SIZE, 0);
+        float[] arrf = TCollections.newArray(ARR_SIZE, 0f);
+        long[] arrl = TCollections.newArray(ARR_SIZE, 0L);
+        double[] arrd = TCollections.newArray(ARR_SIZE, 0d);
+
+        for (int j = 0; j < ARR_SIZE; j++) assertTrue(TMath.equals(arrd[j], 0));
+        for (int j = 0; j < ARR_SIZE; j++) assertTrue(TMath.equals(arrf[j], 0));
+        for (int j = 0; j < ARR_SIZE; j++) assertTrue(arri[j] == 0);
+        for (int j = 0; j < ARR_SIZE; j++) assertTrue(arrl[j] == 0);
+    }
 
     @Test
     @DisplayName("newHashMapTest")

@@ -1,4 +1,5 @@
 
+
 // Copyright 2026 Oğuzhan Topaloğlu
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,6 +25,4 @@ public class UnreachableException extends TephriumException {
     }
 
 }
-
-
 

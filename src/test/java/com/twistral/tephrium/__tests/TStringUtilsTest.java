@@ -15,12 +15,12 @@
 
 
 
-package com.twistral.tephrium.tests.strings;
+package com.twistral.tephrium.__tests;
 
 import static com.twistral.tephrium.strings.TStringUtils.*;
 
-import com.twistral.tephrium.fwg.GibberishFWG;
 import com.twistral.tephrium.prng.SplitMix64Random;
+import com.twistral.tephrium.strings.TStringUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -37,12 +37,11 @@ public class TStringUtilsTest {
     @Test
     @DisplayName("caesarCipherTest")
     void caesarCipherTest() {
-        GibberishFWG fwg = new GibberishFWG();
         SplitMix64Random random = new SplitMix64Random();
 
         for (int i = 0; i < 20000; i++) {
             int shift = random.nextInt();
-            String s1 = fwg.generateFakeWord(20);
+            String s1 = TStringUtils.gibberish(20);
             String s2 = caesarCipher(caesarCipher(s1, shift), -shift);
             assertEquals(s1, s2);
         }
@@ -90,9 +89,8 @@ public class TStringUtilsTest {
     @DisplayName("getRandCharFromTest")
     void getRandCharFromTest() {
         SplitMix64Random random = new SplitMix64Random();
-        GibberishFWG fwg = new GibberishFWG();
         for (int i = 0; i < 10000; i++) {
-            String alphabet = fwg.generateFakeWord(30);
+            String alphabet = TStringUtils.gibberish(30);
             char c = getRandCharFrom(alphabet, random);
             assertTrue(alphabet.indexOf(c) != -1);
         }
@@ -102,9 +100,8 @@ public class TStringUtilsTest {
     @Test
     @DisplayName("repeatedStringNaiveTest")
     void repeatedStringNaiveTest() {
-        GibberishFWG fwg = new GibberishFWG();
         for (int i = 0; i < 1000; i++) {
-            String s = fwg.generateFakeWord(30);
+            String s = TStringUtils.gibberish(30);
             String r1 = repeatedStringNaive(s, 10);
             String r2 = "";
             for (int j = 0; j < 10; j++) {
@@ -164,18 +161,17 @@ public class TStringUtilsTest {
     void codecTests() {
         assertEquals("ifmmp", functionalCodec("hello", x -> x+1));
         assertEquals("ofbhu", consowelShiftCipher("abxde", 3));
-        assertEquals(".... . .-.. .-.. ---", convertToMorse("hello"));
+        assertEquals(".... . .-.. .-.. ---", TStringUtils.morseCodec("hello"));
     }
 
     
     @Test
     @DisplayName("shuffleStringTest")
     void shuffleStringTest() {
-        GibberishFWG fwg = new GibberishFWG();
         SplitMix64Random random = new SplitMix64Random();
 
         for (int i = 0; i < 1000; i++) {
-            String str = fwg.generateFakeWord(20);
+            String str = TStringUtils.gibberish(20);
             String shuffle1 = shuffleString(str, random);
             String shuffle2 = shuffleString(str);
 

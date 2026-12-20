@@ -13,7 +13,7 @@
 // limitations under the License.
 
 
-package com.twistral.tephrium.tests.core.matrices;
+package com.twistral.tephrium.__tests;
 
 import com.twistral.tephrium.TephriumException;
 import com.twistral.tephrium.TMath;
@@ -706,7 +706,7 @@ public class TMatTests {
         TMatNd mat = new TMatNd(7, 500d);
         for (int i = 0; i < 7; i++)
             for (int j = 0; j < 7; j++)
-                assertEquals(mat.getCell(i, j), 500d);
+                assertEquals(mat.get(i, j), 500d);
 
         TMatNd mat1 = new TMatNd(new double[][]{
                 { 1, 2, 3, 4 },
@@ -725,15 +725,15 @@ public class TMatTests {
                 { 9, 10, 11, 12 },
                 { 13, 14, 15, 16 }
         });
-        assertTrue(TMath.equals(mat1.getCell(0, 0), 1));
-        assertTrue(TMath.equals(mat1.getCell(0, 1), 2));
-        assertTrue(TMath.equals(mat1.getCell(2, 2), 11));
-        assertTrue(TMath.equals(mat1.getCell(0, 200), Double.NaN));
+        assertTrue(TMath.equals(mat1.get(0, 0), 1));
+        assertTrue(TMath.equals(mat1.get(0, 1), 2));
+        assertTrue(TMath.equals(mat1.get(2, 2), 11));
+        assertTrue(TMath.equals(mat1.get(0, 200), Double.NaN));
         assertTrue(TMath.equals(mat1.set(0, 0, -20).get(0, 0), -20));
         assertTrue(TMath.equals(mat1.getN(), 4));
         mat1 = new TMatNd(new double[][]{ {100, 20}, {3, 4} });
         assertTrue(TMath.equals(mat1.getN(), 2));
-        assertTrue(TMath.equals(mat1.getCell(0, 0), 100));
+        assertTrue(TMath.equals(mat1.get(0, 0), 100));
 
         // special value methods
         mat1 = new TMatNd(new double[][]{
@@ -845,8 +845,8 @@ public class TMatTests {
                         {-7d/4d, 1d/2d, 1d, -1d/4d, 1d/2d}
                 })
         );
-        mat1.multiply(mat1); // A =  A * A = A^2
-        mat1.multiply(mat1); // A = A^2 * A^2 = A^4
+        mat1.mul(mat1); // A =  A * A = A^2
+        mat1.mul(mat1); // A = A^2 * A^2 = A^4
         // mat1 = mat1^4
         assertEquals(mat1, new TMatNd(new double[][]{
                         {80, 200, 87, 150, 237},
@@ -865,14 +865,14 @@ public class TMatTests {
                 {1, 0, 1, 1, 1},
                 {0, 2, 1, 1, 2}
         });
-        mat1.multiply(new double[][]{
+        mat1.mul(new double[][]{
                 {1, 2, 1, 1, 1},
                 {0, 1, -1, 1, 2},
                 {2, 2, 2, 1, 1},
                 {1, 0, 1, 1, 1},
                 {0, 2, 1, 1, 2}
         }); // A =  A * A = A^2
-        mat1.multiply(mat1); // A = A^2 * A^2 = A^4
+        mat1.mul(mat1); // A = A^2 * A^2 = A^4
         // mat1 = mat1^4
         assertEquals(mat1, new TMatNd(new double[][]{
                         {80, 200, 87, 150, 237},
@@ -898,7 +898,7 @@ public class TMatTests {
                 {1, 0, 1, 1, 1},
                 {0, 2, 1, 1, 2}
         });
-        assertEquals(mat1.multiply(mat2), new TMatNd(new double[][]{
+        assertEquals(mat1.mul(mat2), new TMatNd(new double[][]{
                         {12, 16, 11, 6, 9},
                         {-9, -5, -8, 3, 6},
                         {23, 28, 22, 8, 11},
@@ -1125,7 +1125,7 @@ public class TMatTests {
         v = 1;
         for (int i = 0; i < 20; i++) {
             for (int j = 0; j < 20; j++) {
-                assertEquals(mat.getCell(i, j), v*v*v + 5);
+                assertEquals(mat.get(i, j), v*v*v + 5);
                 v++;
             }
         }

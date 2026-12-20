@@ -15,21 +15,21 @@
 
 
 
-package com.twistral.tephrium.tests.collections;
+package com.twistral.tephrium.__tests;
 
 
-import com.twistral.tephrium.collections.NoCollisionMap;
+import com.twistral.tephrium.collections.BijectiveMap;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-public class NoCollisionMapTest {
+public class BijectiveMapTest {
 
     @Test
     @DisplayName("noCollisionMapTest")
     void noCollisionMapTest() {
-        NoCollisionMap<String, Integer> map = new NoCollisionMap<>();
+        BijectiveMap<String, Integer> map = new BijectiveMap<>();
         assertTrue(map.put("Key1", 1));
         assertTrue(map.put("Key2", 2));
 
@@ -104,12 +104,11 @@ public class NoCollisionMapTest {
         map.put("Key2", 2);
         map.put("Key3", 3);
 
-        map.keySet().forEach(str -> assertTrue(str.matches("Key[0-9]")));
-        map.valueSet().forEach(i -> assertTrue(0 < i && i < 4));
-        map.entrySet().forEach(entry -> {
-            assertTrue(entry.getKey().matches("Key[0-9]"));
-            int i = entry.getValue();
-            assertTrue(0 < i && i < 4);
+        map.forEachKey(str -> assertTrue(str.matches("Key[0-9]")));
+        map.forEachValue(i -> assertTrue(0 < i && i < 4));
+        map.forEachEntry((k, v) -> {
+            assertTrue(k.matches("Key[0-9]"));
+            assertTrue(0 < v && v < 4);
         });
 
         map.clear();
@@ -121,7 +120,7 @@ public class NoCollisionMapTest {
 
         int[] sum = new int[1];
         StringBuilder sb = new StringBuilder();
-        map.forEach((k, v) -> {
+        map.forEachEntry((k, v) -> {
             sum[0] += v;
             assertTrue(k.startsWith("Key"));
         });
@@ -131,17 +130,17 @@ public class NoCollisionMapTest {
         assertTrue(map.put("Key1", 1));
         assertTrue(map.put("Key2", 2));
 
-        assertEquals("Key1", map.getKeyOrDefault(1, "DefaultKey"));
-        assertEquals("Key2", map.getKeyOrDefault(2, "DefaultKey"));
-        assertEquals("DefaultKey", map.getKeyOrDefault(3, "DefaultKey"));
+        assertEquals("Key1", map.getKey(1, "DefaultKey"));
+        assertEquals("Key2", map.getKey(2, "DefaultKey"));
+        assertEquals("DefaultKey", map.getKey(3, "DefaultKey"));
 
         map.clear();
         assertTrue(map.put("Key1", 1));
         assertTrue(map.put("Key2", 2));
 
-        assertEquals(1, map.getValueOrDefault("Key1", 10));
-        assertEquals(2, map.getValueOrDefault("Key2", 10));
-        assertEquals(10, map.getValueOrDefault("Key3", 10));
+        assertEquals(1, map.getValue("Key1", 10));
+        assertEquals(2, map.getValue("Key2", 10));
+        assertEquals(10, map.getValue("Key3", 10));
 
         map.clear();
         assertTrue(map.put("Key1", 1));

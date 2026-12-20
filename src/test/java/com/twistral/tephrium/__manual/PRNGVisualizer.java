@@ -13,10 +13,11 @@
 // limitations under the License.
 
 
-package com.twistral.tephrium.visual;
+package com.twistral.tephrium.__manual;
 
 
 import com.twistral.tephrium.TephriumException;
+import com.twistral.tephrium.UnreachableException;
 import com.twistral.tephrium.prng.JavaSplittableRandom;
 import com.twistral.tephrium.prng.SplitMix64Random;
 import com.twistral.tephrium.prng.TRandomGenerator;
@@ -115,7 +116,7 @@ public class PRNGVisualizer {
             throw new TephriumException(randomClass + "'s no-parameter constructor is not accessible!");
         }
         catch (InstantiationException e) {}
-        throw new TephriumException.UnreachableException();
+        throw new UnreachableException();
     }
 
 
